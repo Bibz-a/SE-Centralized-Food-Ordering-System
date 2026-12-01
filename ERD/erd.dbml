@@ -1,0 +1,137 @@
+// Campus Food Ordering and Delivery System - ERD (Figure 4)
+
+
+Table users {
+  user_id integer [pk, increment]
+  name varchar(100) [not null]
+  email varchar(120) [not null, unique]
+  phone varchar(15) [not null]
+  password_hash varchar(255) [not null]
+  role varchar(10) [not null, note: 'CHECK: student, vendor, rider, admin']
+  reg_no varchar(10) [unique, note: 'CHECK: required when role = student']
+  outlet_id integer [ref: > outlets.outlet_id, note: 'CHECK: required when role is vendor or rider']
+  is_available boolean [not null, default: true]
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null]
+}
+
+Table outlets {
+  outlet_id integer [pk, increment]
+  name varchar(80) [not null, unique]
+  location varchar(120)
+  opens_at time [not null]
+  closes_at time [not null]
+  is_paused boolean [not null, default: false]
+  delivery_charge numeric(6,2) [not null, note: '>= 0']
+  is_active boolean [not null, default: true]
+}
+
+Table menu_items {
+  item_id integer [pk, increment]
+  outlet_id integer [not null, ref: > outlets.outlet_id]
+  name varchar(80) [not null]
+  description varchar(255)
+  category varchar(40) [not null]
+  price numeric(7,2) [not null, note: '> 0']
+  is_available boolean [not null, default: true]
+  is_sick_food boolean [not null, default: false]
+  is_removed boolean [not null, default: false]
+}
+
+Table orders {
+  order_id integer [pk, increment]
+  reference varchar(12) [not null, unique]
+  student_id integer [not null, ref: > users.user_id]
+  outlet_id integer [not null, ref: > outlets.outlet_id]
+  fulfilment varchar(10) [not null, note: 'CHECK: pickup, delivery']
+  drop_off varchar(120) [note: 'CHECK: required when fulfilment = delivery']
+  contact_phone varchar(15) [note: 'CHECK: required when fulfilment = delivery']
+  scheduled_for timestamp [note: 'Null for immediate orders']
+  status varchar(20) [not null, note: 'CHECK: one of the 12 statuses in Table 1']
+  prep_minutes integer [note: '> 0']
+  reject_reason varchar(200) [note: 'CHECK: required when status = Rejected']
+  subtotal numeric(8,2) [not null]
+  delivery_charge numeric(8,2) [not null, default: 0]
+  credit_applied numeric(8,2) [not null, default: 0]
+  total numeric(8,2) [not null]
+  placed_at timestamp [not null]
+}
+
+Table order_items {
+  order_item_id integer [pk, increment]
+  order_id integer [not null, ref: > orders.order_id]
+  item_id integer [not null, ref: > menu_items.item_id]
+  item_name varchar(80) [not null, note: 'Name at time of ordering']
+  unit_price numeric(7,2) [not null, note: 'Price at time of ordering']
+  quantity integer [not null, note: '> 0']
+  instruction varchar(200)
+}
+
+Table order_status_history {
+  history_id integer [pk, increment]
+  order_id integer [not null, ref: > orders.order_id]
+  status varchar(20) [not null]
+  changed_at timestamp [not null]
+  changed_by integer [not null, ref: > users.user_id]
+}
+
+Table deliveries {
+  delivery_id integer [pk, increment]
+  order_id integer [not null, ref: > orders.order_id]
+  rider_id integer [not null, ref: > users.user_id]
+  response varchar(10) [not null, note: 'CHECK: pending, accepted, declined']
+  assigned_at timestamp [not null]
+  failure_reason varchar(200)
+}
+
+Table complaints {
+  complaint_id integer [pk, increment]
+  order_id integer [not null, unique, ref: - orders.order_id, note: 'App: within 24 h of final status (BR-10)']
+  category varchar(30) [not null]
+  description text [not null]
+  requested_refund numeric(8,2) [note: '>= 0; App: <= amount paid (BR-11)']
+  status varchar(15) [not null, note: 'CHECK: Open, Under Review, Resolved, Rejected']
+  vendor_response text
+  admin_response text
+  submitted_at timestamp [not null]
+  decided_at timestamp
+}
+
+Table refunds {
+  refund_id integer [pk, increment]
+  complaint_id integer [not null, unique, ref: - complaints.complaint_id]
+  amount numeric(8,2) [not null, note: '> 0; App: <= amount paid (BR-11)']
+  method varchar(6) [not null, note: 'CHECK: cash, credit']
+  is_paid boolean [not null, default: false]
+  approved_by integer [not null, ref: > users.user_id]
+  approved_at timestamp [not null]
+}
+
+Table credit_balances {
+  student_id integer [not null, ref: > users.user_id]
+  outlet_id integer [not null, ref: > outlets.outlet_id]
+  balance numeric(8,2) [not null, default: 0, note: '>= 0']
+
+  indexes {
+    (student_id, outlet_id) [pk]
+  }
+}
+
+Table reviews {
+  review_id integer [pk, increment]
+  order_id integer [not null, unique, ref: - orders.order_id, note: 'App: student own Delivered or Completed order (BR-14)']
+  rating smallint [not null, note: 'CHECK: 1 to 5']
+  comment varchar(500)
+  is_hidden boolean [not null, default: false]
+  created_at timestamp [not null]
+}
+
+Table offers {
+  offer_id integer [pk, increment]
+  outlet_id integer [not null, ref: > outlets.outlet_id]
+  title varchar(80) [not null]
+  description varchar(255)
+  starts_on date [not null]
+  ends_on date [not null, note: 'CHECK: ends_on >= starts_on']
+  is_active boolean [not null, default: true]
+}
