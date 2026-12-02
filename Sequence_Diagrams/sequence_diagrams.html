@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequence Diagrams</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff;color:#111;margin:24px}
+h1{font-size:22px} h2{font-size:16px;margin-top:32px}
+section{border-bottom:1px solid #ddd;padding-bottom:24px;overflow-x:auto}
+</style></head><body>
+<h1>Sequence Diagrams (SRS Section 7.5)</h1>
+<section><h2>Figure 5: Sequence Diagram for Student Places a Delivery Order</h2><pre class="mermaid" id="s1">
+sequenceDiagram
+    actor Student
+    participant SUI as :StudentUI (Boundary)
+    participant OC as :OrderController (Control)
+    participant OS as :OrderService (Control)
+    participant DB as :Database (Entity)
+    participant N as :Notifier (Active Object)
+    participant VUI as :VendorUI (Boundary)
+
+    Note over Student,VUI: 1. Check availability
+    Student->>+SUI: placeOrder()
+    SUI->>+OC: placeOrder(cart, fulfilment, dropOff, payment)
+    OC->>+OS: placeOrder(studentId, cart, fulfilment, dropOff)
+    OS->>+DB: getOutlet(outletId)
+    DB-->>-OS: return outlet
+    OS->>+DB: getItems(itemIds)
+    DB-->>-OS: return items
+    OS->>OS: ok = checkAvailable(outlet, items)
+
+    Note over Student,VUI: 2. Save order
+    alt ok (outlet open and all items available)
+        create participant O as o:Order (Entity)
+        OS->>O: «create»(student, outlet, items)
+        OS->>+DB: save(o, orderItems, statusChange)
+        DB-->>-OS: return reference
+        Note right of DB: order, order items and first status row saved in one transaction
+        OS-->>OC: return reference
+        OC-)N: notifyNewOrder(orderId)
+        N-)VUI: new_order(orderId)
+        OC-->>SUI: return orderPage(reference, Pending)
+        SUI-->>Student: displayOrder(reference, Pending)
+    else not ok (item unavailable or outlet closed)
+        OS-->>OC: return error(unavailableItem)
+        OC-->>SUI: return errorPage(unavailableItem)
+        SUI-->>Student: displayError(unavailableItem)
+    end
+    deactivate OS
+    deactivate OC
+    deactivate SUI
+</pre></section>
+<section><h2>Figure 6: Sequence Diagram for Vendor Accepts an Order and Assigns a Rider</h2><pre class="mermaid" id="s2">
+sequenceDiagram
+    actor Vendor
+    participant VUI as :VendorUI (Boundary)
+    participant VC as :VendorController (Control)
+    participant OS as :OrderService (Control)
+    participant DB as :Database (Entity)
+    participant N as :Notifier (Active Object)
+    participant SUI as :StudentUI (Boundary)
+    participant RUI as :RiderUI (Boundary)
+
+    Note over Vendor,RUI: 1. Accept order
+    Vendor->>+VUI: acceptOrder(orderId, prepMinutes)
+    VUI->>+VC: acceptOrder(orderId, prepMinutes)
+    VC->>+OS: accept(orderId, prepMinutes)
+    OS->>+DB: getOrder(orderId)
+    DB-->>-OS: return o
+    OS->>OS: ok = o.isPending()
+    alt ok (order still Pending)
+        OS->>+DB: updateStatus(o, Accepted, prepMinutes)
+        DB-->>-OS: return done
+        OS-->>VC: return ok
+        VC-)N: notifyStatus(orderId, Accepted)
+        N-)SUI: order_status_changed(Accepted, prepMinutes)
+        VC-->>VUI: return orderView(Accepted)
+        VUI-->>Vendor: displayOrder(Accepted)
+    else not ok (student cancelled first, UC-11 4b)
+        OS-->>VC: return error(notPending)
+        VC-->>VUI: return orderView(Cancelled)
+        VUI-->>Vendor: displayOrder(Cancelled)
+    end
+    deactivate OS
+    deactivate VC
+    deactivate VUI
+
+    Note over Vendor,RUI: 2. Update preparation status
+    loop for each status: Preparing, Ready
+        Vendor->>+VUI: markStatus(orderId, status)
+        VUI->>+VC: markStatus(orderId, status)
+        VC->>+OS: changeStatus(orderId, status)
+        OS->>OS: ok = isAllowed(current, status)
+        OS->>+DB: [ok] updateStatus(o, status)
+        DB-->>-OS: return done
+        OS-->>-VC: return ok
+        VC-)N: notifyStatus(orderId, status)
+        N-)SUI: order_status_changed(status)
+        VC-->>-VUI: return orderView(status)
+        VUI-->>-Vendor: displayOrder(status)
+    end
+
+    Note over Vendor,RUI: 3. Assign rider
+    Vendor->>+VUI: assignRider(orderId)
+    VUI->>+VC: getRiders(outletId)
+    VC->>+OS: getAvailableRiders(outletId)
+    OS->>+DB: getRiders(outletId, notUnavailable)
+    DB-->>-OS: return riders
+    OS-->>-VC: return riders
+    VC-->>-VUI: return riders
+    alt riders not empty
+        Vendor->>VUI: selectRider(riderId)
+        VUI->>+VC: assignRider(orderId, riderId)
+        VC->>+OS: assignRider(orderId, riderId)
+        create participant D as d:Delivery (Entity)
+        OS->>D: «create»(orderId, riderId, pending)
+        OS->>+DB: save(d)
+        DB-->>-OS: return done
+        OS-->>-VC: return d
+        VC-)N: notifyRider(riderId, orderId)
+        N-)RUI: delivery_assigned(orderId)
+        Note right of RUI: when the rider accepts, VendorUI is updated
+        VC-->>-VUI: return riderAssigned
+        VUI-->>Vendor: displayRiderAssigned()
+    else riders empty
+        Vendor->>VUI: switchToPickup(orderId)
+        VUI->>+VC: switchToPickup(orderId)
+        VC->>+OS: switchToPickup(orderId)
+        OS->>+DB: updateOrder(o, pickup, deliveryCharge = 0)
+        DB-->>-OS: return done
+        OS-->>-VC: return ok
+        VC-)N: notifyStatus(orderId, pickup)
+        N-)SUI: order_status_changed(pickup)
+        VC-->>-VUI: return orderView(pickup)
+        VUI-->>Vendor: displaySwitchedToPickup()
+    end
+    deactivate VUI
+</pre></section>
+<section><h2>Figure 7: Sequence Diagram for Rider Delivers an Order</h2><pre class="mermaid" id="s3">
+sequenceDiagram
+    actor Rider
+    participant RUI as :RiderUI (Boundary)
+    participant DC as :DeliveryController (Control)
+    participant OS as :OrderService (Control)
+    participant DB as :Database (Entity)
+    participant N as :Notifier (Active Object)
+    participant SUI as :StudentUI (Boundary)
+    participant VUI as :VendorUI (Boundary)
+
+    Note over Rider,VUI: 1. Pick up order
+    Rider->>+RUI: markPickedUp(orderId)
+    RUI->>+DC: updateStatus(orderId, PickedUp)
+    DC->>+OS: changeStatus(orderId, PickedUp, riderId)
+    OS->>OS: ok = isAllowed(Ready, PickedUp)
+    OS->>+DB: [ok] updateStatus(o, PickedUp)
+    DB-->>-OS: return done
+    Note right of DB: every status update also adds a status-history row
+    OS-->>-DC: return ok
+    DC-)N: notifyStatus(orderId, PickedUp)
+    N-)SUI: order_status_changed(PickedUp)
+    DC-->>-RUI: return deliveryView(PickedUp)
+    RUI-->>-Rider: displayDelivery(PickedUp)
+
+    Note over Rider,VUI: 2. Record optional statuses
+    opt rider records Out for Delivery and Arrived
+        loop for each status: OutForDelivery, Arrived
+            Rider->>+RUI: markStatus(orderId, status)
+            RUI->>+DC: updateStatus(orderId, status)
+            DC->>+OS: changeStatus(orderId, status, riderId)
+            OS->>OS: ok = isAllowed(current, status)
+            OS->>+DB: [ok] updateStatus(o, status)
+            DB-->>-OS: return done
+            OS-->>-DC: return ok
+            DC-)N: notifyStatus(orderId, status)
+            N-)SUI: order_status_changed(status)
+            N-)SUI: [status = Arrived] showArrivedAlert()
+            DC-->>-RUI: return deliveryView(status)
+            RUI-->>-Rider: displayDelivery(status)
+        end
+    end
+
+    Note over Rider,VUI: 3. Hand over order
+    alt student takes the order
+        Rider->>+RUI: markDelivered(orderId)
+        RUI->>+DC: updateStatus(orderId, Delivered)
+        DC->>+OS: changeStatus(orderId, Delivered, riderId)
+        OS->>OS: ok = isAllowed(current, Delivered)
+        OS->>+DB: [ok] updateStatus(o, Delivered)
+        DB-->>-OS: return done
+        OS-->>-DC: return ok
+        DC-)N: notifyStatus(orderId, Delivered)
+        N-)SUI: order_status_changed(Delivered)
+        N-)VUI: order_status_changed(Delivered)
+        DC-->>-RUI: return deliveryView(Delivered)
+        RUI-->>-Rider: displayDelivery(Delivered)
+    else student not reached after BR-09 steps
+        Rider->>+RUI: reportFailure(orderId, reason)
+        RUI->>+DC: reportFailure(orderId, reason)
+        DC->>+OS: reportFailure(orderId, reason, riderId)
+        OS->>OS: ok = isAllowed(current, FailedDelivery)
+        OS->>+DB: [ok] updateStatus(o, FailedDelivery, reason)
+        DB-->>-OS: return done
+        OS-->>-DC: return ok
+        DC-)N: notifyStatus(orderId, FailedDelivery)
+        N-)SUI: order_status_changed(FailedDelivery)
+        N-)VUI: order_status_changed(FailedDelivery)
+        DC-->>-RUI: return deliveryView(FailedDelivery)
+        RUI-->>-Rider: displayDelivery(FailedDelivery)
+    end
+</pre></section>
+<pre id="log"></pre>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:false,theme:"default"});
+(async () => {
+  const log = document.getElementById("log");
+  for (const id of ["s1","s2","s3"]) {
+    const el = document.getElementById(id);
+    try { await mermaid.parse(el.textContent); await mermaid.run({nodes:[el]}); log.dataset.r = (log.dataset.r||"") + id + " OK "; }
+    catch (e) { log.dataset.r = (log.dataset.r||"") + id + " ERROR: " + (e.message||e) + " "; }
+  }
+})();
+</script>
+</body></html>

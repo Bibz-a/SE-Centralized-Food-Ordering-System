@@ -1,0 +1,84 @@
+sequenceDiagram
+    actor Vendor
+    participant VUI as :VendorUI (Boundary)
+    participant VC as :VendorController (Control)
+    participant OS as :OrderService (Control)
+    participant DB as :Database (Entity)
+    participant N as :Notifier (Active Object)
+    participant SUI as :StudentUI (Boundary)
+    participant RUI as :RiderUI (Boundary)
+
+    Note over Vendor,RUI: 1. Accept order
+    Vendor->>+VUI: acceptOrder(orderId, prepMinutes)
+    VUI->>+VC: acceptOrder(orderId, prepMinutes)
+    VC->>+OS: accept(orderId, prepMinutes)
+    OS->>+DB: getOrder(orderId)
+    DB-->>-OS: return o
+    OS->>OS: ok = o.isPending()
+    alt ok (order still Pending)
+        OS->>+DB: updateStatus(o, Accepted, prepMinutes)
+        DB-->>-OS: return done
+        OS-->>VC: return ok
+        VC-)N: notifyStatus(orderId, Accepted)
+        N-)SUI: order_status_changed(Accepted, prepMinutes)
+        VC-->>VUI: return orderView(Accepted)
+        VUI-->>Vendor: displayOrder(Accepted)
+    else not ok (student cancelled first, UC-11 4b)
+        OS-->>VC: return error(notPending)
+        VC-->>VUI: return orderView(Cancelled)
+        VUI-->>Vendor: displayOrder(Cancelled)
+    end
+    deactivate OS
+    deactivate VC
+    deactivate VUI
+
+    Note over Vendor,RUI: 2. Update preparation status
+    loop for each status: Preparing, Ready
+        Vendor->>+VUI: markStatus(orderId, status)
+        VUI->>+VC: markStatus(orderId, status)
+        VC->>+OS: changeStatus(orderId, status)
+        OS->>OS: ok = isAllowed(current, status)
+        OS->>+DB: [ok] updateStatus(o, status)
+        DB-->>-OS: return done
+        OS-->>-VC: return ok
+        VC-)N: notifyStatus(orderId, status)
+        N-)SUI: order_status_changed(status)
+        VC-->>-VUI: return orderView(status)
+        VUI-->>-Vendor: displayOrder(status)
+    end
+
+    Note over Vendor,RUI: 3. Assign rider
+    Vendor->>+VUI: assignRider(orderId)
+    VUI->>+VC: getRiders(outletId)
+    VC->>+OS: getAvailableRiders(outletId)
+    OS->>+DB: getRiders(outletId, notUnavailable)
+    DB-->>-OS: return riders
+    OS-->>-VC: return riders
+    VC-->>-VUI: return riders
+    alt riders not empty
+        Vendor->>VUI: selectRider(riderId)
+        VUI->>+VC: assignRider(orderId, riderId)
+        VC->>+OS: assignRider(orderId, riderId)
+        create participant D as d:Delivery (Entity)
+        OS->>D: «create»(orderId, riderId, pending)
+        OS->>+DB: save(d)
+        DB-->>-OS: return done
+        OS-->>-VC: return d
+        VC-)N: notifyRider(riderId, orderId)
+        N-)RUI: delivery_assigned(orderId)
+        Note right of RUI: when the rider accepts, VendorUI is updated
+        VC-->>-VUI: return riderAssigned
+        VUI-->>Vendor: displayRiderAssigned()
+    else riders empty
+        Vendor->>VUI: switchToPickup(orderId)
+        VUI->>+VC: switchToPickup(orderId)
+        VC->>+OS: switchToPickup(orderId)
+        OS->>+DB: updateOrder(o, pickup, deliveryCharge = 0)
+        DB-->>-OS: return done
+        OS-->>-VC: return ok
+        VC-)N: notifyStatus(orderId, pickup)
+        N-)SUI: order_status_changed(pickup)
+        VC-->>-VUI: return orderView(pickup)
+        VUI-->>Vendor: displaySwitchedToPickup()
+    end
+    deactivate VUI
