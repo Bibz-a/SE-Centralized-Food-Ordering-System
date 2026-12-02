@@ -1,0 +1,70 @@
+sequenceDiagram
+    actor Rider
+    participant RUI as :RiderUI (Boundary)
+    participant DC as :DeliveryController (Control)
+    participant OS as :OrderService (Control)
+    participant DB as :Database (Entity)
+    participant N as :Notifier (Active Object)
+    participant SUI as :StudentUI (Boundary)
+    participant VUI as :VendorUI (Boundary)
+
+    Note over Rider,VUI: 1. Pick up order
+    Rider->>+RUI: markPickedUp(orderId)
+    RUI->>+DC: updateStatus(orderId, PickedUp)
+    DC->>+OS: changeStatus(orderId, PickedUp, riderId)
+    OS->>OS: ok = isAllowed(Ready, PickedUp)
+    OS->>+DB: [ok] updateStatus(o, PickedUp)
+    DB-->>-OS: return done
+    Note right of DB: every status update also adds a status-history row
+    OS-->>-DC: return ok
+    DC-)N: notifyStatus(orderId, PickedUp)
+    N-)SUI: order_status_changed(PickedUp)
+    DC-->>-RUI: return deliveryView(PickedUp)
+    RUI-->>-Rider: displayDelivery(PickedUp)
+
+    Note over Rider,VUI: 2. Record optional statuses
+    opt rider records Out for Delivery and Arrived
+        loop for each status: OutForDelivery, Arrived
+            Rider->>+RUI: markStatus(orderId, status)
+            RUI->>+DC: updateStatus(orderId, status)
+            DC->>+OS: changeStatus(orderId, status, riderId)
+            OS->>OS: ok = isAllowed(current, status)
+            OS->>+DB: [ok] updateStatus(o, status)
+            DB-->>-OS: return done
+            OS-->>-DC: return ok
+            DC-)N: notifyStatus(orderId, status)
+            N-)SUI: order_status_changed(status)
+            N-)SUI: [status = Arrived] showArrivedAlert()
+            DC-->>-RUI: return deliveryView(status)
+            RUI-->>-Rider: displayDelivery(status)
+        end
+    end
+
+    Note over Rider,VUI: 3. Hand over order
+    alt student takes the order
+        Rider->>+RUI: markDelivered(orderId)
+        RUI->>+DC: updateStatus(orderId, Delivered)
+        DC->>+OS: changeStatus(orderId, Delivered, riderId)
+        OS->>OS: ok = isAllowed(current, Delivered)
+        OS->>+DB: [ok] updateStatus(o, Delivered)
+        DB-->>-OS: return done
+        OS-->>-DC: return ok
+        DC-)N: notifyStatus(orderId, Delivered)
+        N-)SUI: order_status_changed(Delivered)
+        N-)VUI: order_status_changed(Delivered)
+        DC-->>-RUI: return deliveryView(Delivered)
+        RUI-->>-Rider: displayDelivery(Delivered)
+    else student not reached after BR-09 steps
+        Rider->>+RUI: reportFailure(orderId, reason)
+        RUI->>+DC: reportFailure(orderId, reason)
+        DC->>+OS: reportFailure(orderId, reason, riderId)
+        OS->>OS: ok = isAllowed(current, FailedDelivery)
+        OS->>+DB: [ok] updateStatus(o, FailedDelivery, reason)
+        DB-->>-OS: return done
+        OS-->>-DC: return ok
+        DC-)N: notifyStatus(orderId, FailedDelivery)
+        N-)SUI: order_status_changed(FailedDelivery)
+        N-)VUI: order_status_changed(FailedDelivery)
+        DC-->>-RUI: return deliveryView(FailedDelivery)
+        RUI-->>-Rider: displayDelivery(FailedDelivery)
+    end
