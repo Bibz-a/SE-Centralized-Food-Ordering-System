@@ -19,8 +19,13 @@ Course instructor: Sir Israr
 | Path | Contents |
 |---|---|
 | `SRS_Group4.docx` | Software Requirements Specification (IEEE-style) |
-| `ERD/erd.dbml` | Database schema in DBML (open at [dbdiagram.io](https://dbdiagram.io)) |
-| `ERD/ERD.png` | Entity-Relationship Diagram (SRS Figure 4) |
+| `links.md` | Every SRS figure with its tool, source file and exported image |
+| `Level 0 DFD Diagram/` | System Context Diagram, Level-0 DFD (Figure 1), StarUML |
+| `Use_Case_Diagram/` | Use Case Diagram (Figure 2), StarUML |
+| `ERD/` | Entity-Relationship Diagram (Figure 4): DBML schema for [dbdiagram.io](https://dbdiagram.io) and PNG |
+| `Sequence_Diagrams/` | Sequence diagrams (Figures 5–7): Mermaid code (`.mmd`), PNGs and a page that renders all three |
+| `Activity_Diag/` | Activity diagrams (Figures 8–9), StarUML |
+| `STATE_DIAG/` | State machine diagrams (Figures 10–11), Visual Paradigm Community Edition |
 | `Gathered_Data/` | Student survey responses (15) and vendor/rider interview record |
 
 ## Planned tech stack
