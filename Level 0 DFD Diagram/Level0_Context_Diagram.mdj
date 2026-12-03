@@ -1,0 +1,1296 @@
+{
+	"_type": "Project",
+	"_id": "ayqTePaKXCT2nWNjh68=",
+	"name": "Campus Food Ordering - Context Diagram",
+	"ownedElements": [
+		{
+			"_type": "DFDDataFlowModel",
+			"_id": "nJSt7wAT+QjZqBCq98I=",
+			"_parent": {
+				"$ref": "ayqTePaKXCT2nWNjh68="
+			},
+			"name": "Data Flow Model",
+			"ownedElements": [
+				{
+					"_type": "DFDDiagram",
+					"_id": "mF/ihcazBaJHXzl5S3U=",
+					"_parent": {
+						"$ref": "nJSt7wAT+QjZqBCq98I="
+					},
+					"name": "Level-0 DFD (Context Diagram)",
+					"defaultDiagram": true,
+					"ownedViews": [
+						{
+							"_type": "DFDExternalEntityView",
+							"_id": "JJOkPBvuvILm7LklxOA=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "rbx0B/yVYNJLfTW4RbM="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "6DM6plOyaSreVTl4EgU=",
+									"_parent": {
+										"$ref": "JJOkPBvuvILm7LklxOA="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 70,
+									"top": 600,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "lzSYAcCOipc2pbjQOhs=",
+									"_parent": {
+										"$ref": "JJOkPBvuvILm7LklxOA="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 70,
+									"top": 600,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "im6QlZ1p7uC3YhQeEfE=",
+									"_parent": {
+										"$ref": "JJOkPBvuvILm7LklxOA="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 70,
+									"top": 600,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "Ui/FJW1uf6+Z48NfabY=",
+									"_parent": {
+										"$ref": "JJOkPBvuvILm7LklxOA="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 70,
+									"top": 605,
+									"width": 160,
+									"height": 15,
+									"text": "STUDENT",
+									"wordWrap": true
+								},
+								{
+									"_type": "LabelView",
+									"_id": "TNnQ8yqg/iaNEAjo9ic=",
+									"_parent": {
+										"$ref": "JJOkPBvuvILm7LklxOA="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 60,
+									"top": 595,
+									"height": 15
+								}
+							],
+							"lineColor": "$brown11",
+							"fillColor": "$orange3",
+							"fontColor": "$yellow12",
+							"font": "Arial;15;1",
+							"parentStyle": false,
+							"left": 60,
+							"top": 595,
+							"width": 180,
+							"height": 90,
+							"nameLabel": {
+								"$ref": "Ui/FJW1uf6+Z48NfabY="
+							}
+						},
+						{
+							"_type": "DFDExternalEntityView",
+							"_id": "RfZa9LgIVIr5FTrXpQo=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "+IEVuGL39inNYXSnqJA="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "F5F2NIlZI8rGpq9MzaA=",
+									"_parent": {
+										"$ref": "RfZa9LgIVIr5FTrXpQo="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 1570,
+									"top": 600,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "FLnazPZdtRcqygZksUY=",
+									"_parent": {
+										"$ref": "RfZa9LgIVIr5FTrXpQo="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 1570,
+									"top": 600,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "zzrR3l3BB6eEwgLDWOA=",
+									"_parent": {
+										"$ref": "RfZa9LgIVIr5FTrXpQo="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 1570,
+									"top": 600,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "BT0WmOuismLjLiVZvDI=",
+									"_parent": {
+										"$ref": "RfZa9LgIVIr5FTrXpQo="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 1570,
+									"top": 605,
+									"width": 160,
+									"height": 15,
+									"text": "VENDOR",
+									"wordWrap": true
+								},
+								{
+									"_type": "LabelView",
+									"_id": "Bq81aiSM1/WiFeXMhQM=",
+									"_parent": {
+										"$ref": "RfZa9LgIVIr5FTrXpQo="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 1560,
+									"top": 595,
+									"height": 15
+								}
+							],
+							"lineColor": "$brown11",
+							"fillColor": "$orange3",
+							"fontColor": "$yellow12",
+							"font": "Arial;15;1",
+							"parentStyle": false,
+							"left": 1560,
+							"top": 595,
+							"width": 180,
+							"height": 90,
+							"nameLabel": {
+								"$ref": "BT0WmOuismLjLiVZvDI="
+							}
+						},
+						{
+							"_type": "DFDExternalEntityView",
+							"_id": "mS5P0wdiV5FXZ/gZ9Io=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "xwjbVzjTh433MR2mYw8="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "NaHsk/CI5qgBxX+p7uU=",
+									"_parent": {
+										"$ref": "mS5P0wdiV5FXZ/gZ9Io="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 820,
+									"top": 90,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "FF44HT+cw5gBMMb3aqg=",
+									"_parent": {
+										"$ref": "mS5P0wdiV5FXZ/gZ9Io="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 820,
+									"top": 90,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "548aIZXAMo2LrxBYwoo=",
+									"_parent": {
+										"$ref": "mS5P0wdiV5FXZ/gZ9Io="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 820,
+									"top": 90,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "PugUVYp6lPaRS46Bpi4=",
+									"_parent": {
+										"$ref": "mS5P0wdiV5FXZ/gZ9Io="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 820,
+									"top": 95,
+									"width": 160,
+									"height": 15,
+									"text": "ADMINISTRATOR",
+									"wordWrap": true
+								},
+								{
+									"_type": "LabelView",
+									"_id": "5pCSb+wJgEZoIgL2J20=",
+									"_parent": {
+										"$ref": "mS5P0wdiV5FXZ/gZ9Io="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 810,
+									"top": 85,
+									"height": 15
+								}
+							],
+							"lineColor": "$brown11",
+							"fillColor": "$orange3",
+							"fontColor": "$yellow12",
+							"font": "Arial;15;1",
+							"parentStyle": false,
+							"left": 810,
+							"top": 85,
+							"width": 180,
+							"height": 90,
+							"nameLabel": {
+								"$ref": "PugUVYp6lPaRS46Bpi4="
+							}
+						},
+						{
+							"_type": "DFDExternalEntityView",
+							"_id": "lJW24a4r2oxLcG23grc=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "RDhwGSBqdctWIQReW8w="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "Bj7ghbSJT00yL2D0Oi0=",
+									"_parent": {
+										"$ref": "lJW24a4r2oxLcG23grc="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 820,
+									"top": 1110,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "8P1/GBDyGGDP+o0TiQI=",
+									"_parent": {
+										"$ref": "lJW24a4r2oxLcG23grc="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 820,
+									"top": 1110,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "b+EUsFKozks0UtOtP3Y=",
+									"_parent": {
+										"$ref": "lJW24a4r2oxLcG23grc="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 820,
+									"top": 1110,
+									"width": 160,
+									"height": 15
+								},
+								{
+									"_type": "LabelView",
+									"_id": "M8/00rPFbKAbhsH58WM=",
+									"_parent": {
+										"$ref": "lJW24a4r2oxLcG23grc="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 820,
+									"top": 1115,
+									"width": 160,
+									"height": 15,
+									"text": "DELIVERY STAFF",
+									"wordWrap": true
+								},
+								{
+									"_type": "LabelView",
+									"_id": "H82fj/HT23aqnToF0yU=",
+									"_parent": {
+										"$ref": "lJW24a4r2oxLcG23grc="
+									},
+									"lineColor": "$brown11",
+									"fillColor": "$orange3",
+									"fontColor": "$yellow12",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 810,
+									"top": 1105,
+									"height": 15
+								}
+							],
+							"lineColor": "$brown11",
+							"fillColor": "$orange3",
+							"fontColor": "$yellow12",
+							"font": "Arial;15;1",
+							"parentStyle": false,
+							"left": 810,
+							"top": 1105,
+							"width": 180,
+							"height": 90,
+							"nameLabel": {
+								"$ref": "M8/00rPFbKAbhsH58WM="
+							}
+						},
+						{
+							"_type": "DFDProcessView",
+							"_id": "UmWOUtWnwDsRCFZk7Cg=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "eKbVa5BB0XgfGNKotnk=",
+									"_parent": {
+										"$ref": "UmWOUtWnwDsRCFZk7Cg="
+									},
+									"lineColor": "$background",
+									"fontColor": "$background",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 792,
+									"top": 558,
+									"width": 216,
+									"height": 30,
+									"text": "Centralized Campus Food Ordering and Delivery System",
+									"wordWrap": true
+								},
+								{
+									"_type": "LabelView",
+									"_id": "0rZy+5FJfzA5JuI652Y=",
+									"_parent": {
+										"$ref": "UmWOUtWnwDsRCFZk7Cg="
+									},
+									"lineColor": "$background",
+									"fontColor": "$background",
+									"font": "Arial;15;1",
+									"parentStyle": true,
+									"left": 792,
+									"top": 528,
+									"width": 216,
+									"height": 15,
+									"text": "0"
+								}
+							],
+							"lineColor": "$background",
+							"fontColor": "$background",
+							"font": "Arial;15;1",
+							"parentStyle": false,
+							"left": 782,
+							"top": 523,
+							"width": 236,
+							"height": 234,
+							"nameLabel": {
+								"$ref": "eKbVa5BB0XgfGNKotnk="
+							},
+							"idLabel": {
+								"$ref": "0rZy+5FJfzA5JuI652Y="
+							}
+						},
+						{
+							"_type": "EllipseView",
+							"_id": "c0PKyd/H/CjrdZYhr7k=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"lineColor": "$blue12",
+							"fillColor": "$blue4",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 780,
+							"top": 520,
+							"width": 240,
+							"height": 240
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "5vs1DxP/k/QAG7426CE=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$blue12",
+							"font": "Arial;16;1",
+							"parentStyle": false,
+							"left": 891,
+							"top": 568,
+							"width": 27,
+							"height": 30,
+							"text": "0"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "vvs7QCSKP0FH2IOb2W0=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$blue12",
+							"font": "Arial;16;1",
+							"parentStyle": false,
+							"left": 818,
+							"top": 610,
+							"width": 172,
+							"height": 30,
+							"text": "Centralized Campus"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "HMzSqNRIFJhJ9jggEWw=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$blue12",
+							"font": "Arial;16;1",
+							"parentStyle": false,
+							"left": 823,
+							"top": 632,
+							"width": 163,
+							"height": 30,
+							"text": "Food Ordering and"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "dWDBxPjAQUw4Gf9ZO2M=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$blue12",
+							"font": "Arial;16;1",
+							"parentStyle": false,
+							"left": 833,
+							"top": 654,
+							"width": 142,
+							"height": 30,
+							"text": "Delivery System"
+						},
+						{
+							"_type": "DFDDataFlowView",
+							"_id": "Edtmg1XnNY9J0JMzEH8=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "bGwd0HRYWW/+fLk+WhI="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "fh1THyXccQqXx3RCScA=",
+									"_parent": {
+										"$ref": "Edtmg1XnNY9J0JMzEH8="
+									},
+									"model": {
+										"$ref": "bGwd0HRYWW/+fLk+WhI="
+									},
+									"fontColor": "$blue12",
+									"font": "Arial;13;3",
+									"parentStyle": false,
+									"left": 456,
+									"top": 595,
+									"width": 111,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 14,
+									"hostEdge": {
+										"$ref": "Edtmg1XnNY9J0JMzEH8="
+									},
+									"edgePosition": 1,
+									"text": "student requests"
+								}
+							],
+							"lineColor": "$brown12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "UmWOUtWnwDsRCFZk7Cg="
+							},
+							"tail": {
+								"$ref": "JJOkPBvuvILm7LklxOA="
+							},
+							"points": "240:615;782:615",
+							"nameLabel": {
+								"$ref": "fh1THyXccQqXx3RCScA="
+							}
+						},
+						{
+							"_type": "DFDDataFlowView",
+							"_id": "LgpiR3Mg0i+FqvNQ9qQ=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "5aBqI96sSAJzAHCaUZ0="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "Ex17h9nMaIkNrXQXbTI=",
+									"_parent": {
+										"$ref": "LgpiR3Mg0i+FqvNQ9qQ="
+									},
+									"model": {
+										"$ref": "5aBqI96sSAJzAHCaUZ0="
+									},
+									"fontColor": "$blue12",
+									"font": "Arial;13;3",
+									"parentStyle": false,
+									"left": 439,
+									"top": 673,
+									"width": 144,
+									"height": 13,
+									"alpha": -4.71238898038469,
+									"distance": 14,
+									"hostEdge": {
+										"$ref": "LgpiR3Mg0i+FqvNQ9qQ="
+									},
+									"edgePosition": 1,
+									"text": "student notifications"
+								}
+							],
+							"lineColor": "$brown12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "JJOkPBvuvILm7LklxOA="
+							},
+							"tail": {
+								"$ref": "UmWOUtWnwDsRCFZk7Cg="
+							},
+							"points": "782:665;240:665",
+							"nameLabel": {
+								"$ref": "Ex17h9nMaIkNrXQXbTI="
+							}
+						},
+						{
+							"_type": "DFDDataFlowView",
+							"_id": "WhavoVeOfcvStMdxk4o=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "mlaQhrFEzkB4DC05soo="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "49rd6vmXkI3vJwSNuFQ=",
+									"_parent": {
+										"$ref": "WhavoVeOfcvStMdxk4o="
+									},
+									"model": {
+										"$ref": "mlaQhrFEzkB4DC05soo="
+									},
+									"fontColor": "$blue12",
+									"font": "Arial;13;3",
+									"parentStyle": false,
+									"left": 756,
+									"top": 477,
+									"width": 104,
+									"height": 13,
+									"alpha": -6.716539162008743,
+									"distance": 147.648230602334,
+									"hostEdge": {
+										"$ref": "WhavoVeOfcvStMdxk4o="
+									},
+									"edgePosition": 1,
+									"text": "admin decisions"
+								}
+							],
+							"lineColor": "$brown12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "UmWOUtWnwDsRCFZk7Cg="
+							},
+							"tail": {
+								"$ref": "mS5P0wdiV5FXZ/gZ9Io="
+							},
+							"points": "870:175;870:523",
+							"nameLabel": {
+								"$ref": "49rd6vmXkI3vJwSNuFQ="
+							}
+						},
+						{
+							"_type": "DFDDataFlowView",
+							"_id": "NuasRpD7StJZNe4YsGk=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "2f4DuY0zTk78ihUdza4="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "ajdmEj+GGtm/0ixEpCw=",
+									"_parent": {
+										"$ref": "NuasRpD7StJZNe4YsGk="
+									},
+									"model": {
+										"$ref": "2f4DuY0zTk78ihUdza4="
+									},
+									"fontColor": "$blue12",
+									"font": "Arial;13;3",
+									"parentStyle": false,
+									"left": 940,
+									"top": 476,
+									"width": 91,
+									"height": 13,
+									"alpha": -2.7521121526732895,
+									"distance": 144.8481963988506,
+									"hostEdge": {
+										"$ref": "NuasRpD7StJZNe4YsGk="
+									},
+									"edgePosition": 1,
+									"text": "admin reports"
+								}
+							],
+							"lineColor": "$brown12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "mS5P0wdiV5FXZ/gZ9Io="
+							},
+							"tail": {
+								"$ref": "UmWOUtWnwDsRCFZk7Cg="
+							},
+							"points": "930:523;930:175",
+							"nameLabel": {
+								"$ref": "ajdmEj+GGtm/0ixEpCw="
+							}
+						},
+						{
+							"_type": "DFDDataFlowView",
+							"_id": "thAEsb0ZGEGVkVeunKQ=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "A7nIidz6ZjgAkundbfY="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "Qs0WgZTZcFl/+U5n8og=",
+									"_parent": {
+										"$ref": "thAEsb0ZGEGVkVeunKQ="
+									},
+									"model": {
+										"$ref": "A7nIidz6ZjgAkundbfY="
+									},
+									"fontColor": "$blue12",
+									"font": "Arial;13;3",
+									"parentStyle": false,
+									"left": 1241,
+									"top": 595,
+									"width": 97,
+									"height": 13,
+									"alpha": -1.5707963267948966,
+									"distance": 14,
+									"hostEdge": {
+										"$ref": "thAEsb0ZGEGVkVeunKQ="
+									},
+									"edgePosition": 1,
+									"text": "vendor updates"
+								}
+							],
+							"lineColor": "$brown12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "UmWOUtWnwDsRCFZk7Cg="
+							},
+							"tail": {
+								"$ref": "RfZa9LgIVIr5FTrXpQo="
+							},
+							"points": "1560:615;1018:615",
+							"nameLabel": {
+								"$ref": "Qs0WgZTZcFl/+U5n8og="
+							}
+						},
+						{
+							"_type": "DFDDataFlowView",
+							"_id": "EhS9PJxHKiopxpdyMCQ=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "Qn0s2FiWnqQBCZh+G1A="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "fU1H9V7nsF/0ykVigVc=",
+									"_parent": {
+										"$ref": "EhS9PJxHKiopxpdyMCQ="
+									},
+									"model": {
+										"$ref": "Qn0s2FiWnqQBCZh+G1A="
+									},
+									"fontColor": "$blue12",
+									"font": "Arial;13;3",
+									"parentStyle": false,
+									"left": 1220,
+									"top": 673,
+									"width": 138,
+									"height": 13,
+									"alpha": -1.5707963267948966,
+									"distance": 14,
+									"hostEdge": {
+										"$ref": "EhS9PJxHKiopxpdyMCQ="
+									},
+									"edgePosition": 1,
+									"text": "vendor notifications"
+								}
+							],
+							"lineColor": "$brown12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "RfZa9LgIVIr5FTrXpQo="
+							},
+							"tail": {
+								"$ref": "UmWOUtWnwDsRCFZk7Cg="
+							},
+							"points": "1018:665;1560:665",
+							"nameLabel": {
+								"$ref": "fU1H9V7nsF/0ykVigVc="
+							}
+						},
+						{
+							"_type": "DFDDataFlowView",
+							"_id": "T27LO5mJibAN4A+QSM8=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "wZmiTlZKMiOIE8Gy/S4="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "yFPop/I4EHN1OrsIMzw=",
+									"_parent": {
+										"$ref": "T27LO5mJibAN4A+QSM8="
+									},
+									"model": {
+										"$ref": "wZmiTlZKMiOIE8Gy/S4="
+									},
+									"fontColor": "$blue12",
+									"font": "Arial;13;3",
+									"parentStyle": false,
+									"left": 940,
+									"top": 791,
+									"width": 111,
+									"height": 13,
+									"alpha": -0.4516361689231187,
+									"distance": 148.93287078412206,
+									"hostEdge": {
+										"$ref": "T27LO5mJibAN4A+QSM8="
+									},
+									"edgePosition": 1,
+									"text": "delivery updates"
+								}
+							],
+							"lineColor": "$brown12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "UmWOUtWnwDsRCFZk7Cg="
+							},
+							"tail": {
+								"$ref": "lJW24a4r2oxLcG23grc="
+							},
+							"points": "930:1105;930:757",
+							"nameLabel": {
+								"$ref": "yFPop/I4EHN1OrsIMzw="
+							}
+						},
+						{
+							"_type": "DFDDataFlowView",
+							"_id": "G9X2hKAyFTW/GbPubjQ=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"model": {
+								"$ref": "k+KnRKkBSPPKlOC84IQ="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "iNQFC/8g94YZAWFAHuU=",
+									"_parent": {
+										"$ref": "G9X2hKAyFTW/GbPubjQ="
+									},
+									"model": {
+										"$ref": "k+KnRKkBSPPKlOC84IQ="
+									},
+									"fontColor": "$blue12",
+									"font": "Arial;13;3",
+									"parentStyle": false,
+									"left": 729,
+									"top": 791,
+									"width": 131,
+									"height": 13,
+									"alpha": -2.631331610143503,
+									"distance": 153.56106277308712,
+									"hostEdge": {
+										"$ref": "G9X2hKAyFTW/GbPubjQ="
+									},
+									"edgePosition": 1,
+									"text": "delivery assignment"
+								}
+							],
+							"lineColor": "$brown12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "lJW24a4r2oxLcG23grc="
+							},
+							"tail": {
+								"$ref": "UmWOUtWnwDsRCFZk7Cg="
+							},
+							"points": "870:757;870:1105",
+							"nameLabel": {
+								"$ref": "iNQFC/8g94YZAWFAHuU="
+							}
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "47063/NjePTjLOeVwvk=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$gray12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 355,
+							"top": 432,
+							"width": 312,
+							"height": 155,
+							"text": "• Registration details\n• Login credentials\n• Search / filter criteria\n• Order details (items, pickup or delivery,\n     immediate or scheduled)\n• Sick-food preparation preferences\n• Complaint\n• Refund request\n• Ratings & reviews*"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "5Bphrb60nB3bRLrzt8Y=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$gray12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 362,
+							"top": 693,
+							"width": 298,
+							"height": 95,
+							"text": "• Registration / login result\n• Outlet, menu, price & availability info\n• Offers*\n• Order status updates (live)\n• Complaint & refund status"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "4dKF8qtWVnAQNqVXtOE=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$gray12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 630,
+							"top": 205,
+							"width": 225,
+							"height": 140,
+							"text": "• Login credentials\n• Account approval decisions\n     (vendor / delivery staff)\n• Account management actions\n• Complaint resolution\n• Refund approve / reject\n• Vendor monitoring actions\n• Review moderation*"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "spXewutD9/XKjxr/VnU=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$gray12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 945,
+							"top": 205,
+							"width": 245,
+							"height": 80,
+							"text": "• Pending account requests\n• Complaints & refund requests\n• Vendor & order activity reports\n• Reviews for moderation*"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "SaWOuMLFWR/Rdm8DuGQ=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$gray12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 1150,
+							"top": 447,
+							"width": 278,
+							"height": 140,
+							"text": "• Login credentials\n• Outlet profile, menu & price updates\n• Item availability updates\n• Order accept / reject decision†\n• Preparation status\n• Delivery assignment\n• Payment / payout records\n• Offers*"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "K+TLthuOKnrb6kC8ODc=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$gray12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 1157,
+							"top": 693,
+							"width": 265,
+							"height": 125,
+							"text": "• Incoming order details\n     (incl. preparation preferences)\n• Available delivery staff list\n• Payout summary\n• Approved-refund notice\n• Ratings & reviews*\n• Account approval status"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "0GVaqgojpUNTyumoHRg=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$gray12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 945,
+							"top": 827,
+							"width": 211,
+							"height": 110,
+							"text": "• Login credentials\n• Availability status\n• Pickup / delivery progress\n• Delivery confirmation\n• Cash collected (COD)\n• Delivery issue report"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "CIUsxPjjGrOd18m88/I=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$gray12",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 637,
+							"top": 827,
+							"width": 218,
+							"height": 65,
+							"text": "• Assigned delivery details\n     (pickup & drop-off info)\n• Account approval status"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "vOwcN5DBRfX7OSCcc/E=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"font": "Arial;22;1",
+							"parentStyle": false,
+							"left": 450,
+							"top": 20,
+							"width": 900,
+							"height": 56,
+							"text": "System Context Diagram (Level-0 DFD): Centralized Campus Food Ordering and Delivery System"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "+5klBspcK+ucZtrAqY8=",
+							"_parent": {
+								"$ref": "mF/ihcazBaJHXzl5S3U="
+							},
+							"fontColor": "$yellow12",
+							"font": "Arial;12;2",
+							"parentStyle": false,
+							"left": 40,
+							"top": 1230,
+							"width": 606,
+							"height": 95,
+							"text": "Notes:\n*  Optional data flow (F8 Ratings, Reviews and Offers - Should Have)\n†  Order rejection rules not yet finalized\nPayment is Cash on Delivery or pay-at-pickup only.\nNo external systems: no payment gateway, third-party delivery service or campus system."
+						}
+					]
+				},
+				{
+					"_type": "DFDExternalEntity",
+					"_id": "rbx0B/yVYNJLfTW4RbM=",
+					"_parent": {
+						"$ref": "nJSt7wAT+QjZqBCq98I="
+					},
+					"name": "STUDENT",
+					"ownedElements": [
+						{
+							"_type": "DFDDataFlow",
+							"_id": "bGwd0HRYWW/+fLk+WhI=",
+							"_parent": {
+								"$ref": "rbx0B/yVYNJLfTW4RbM="
+							},
+							"name": "student requests",
+							"documentation": "Registration details; Login credentials; Search / filter criteria; Order details (items, pickup or delivery,; immediate or scheduled); Sick-food preparation preferences; Complaint; Refund request; Ratings & reviews*",
+							"source": {
+								"$ref": "rbx0B/yVYNJLfTW4RbM="
+							},
+							"target": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							}
+						}
+					]
+				},
+				{
+					"_type": "DFDExternalEntity",
+					"_id": "+IEVuGL39inNYXSnqJA=",
+					"_parent": {
+						"$ref": "nJSt7wAT+QjZqBCq98I="
+					},
+					"name": "VENDOR",
+					"ownedElements": [
+						{
+							"_type": "DFDDataFlow",
+							"_id": "A7nIidz6ZjgAkundbfY=",
+							"_parent": {
+								"$ref": "+IEVuGL39inNYXSnqJA="
+							},
+							"name": "vendor updates",
+							"documentation": "Login credentials; Outlet profile, menu & price updates; Item availability updates; Order accept / reject decision†; Preparation status; Delivery assignment; Payment / payout records; Offers*",
+							"source": {
+								"$ref": "+IEVuGL39inNYXSnqJA="
+							},
+							"target": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							}
+						}
+					]
+				},
+				{
+					"_type": "DFDExternalEntity",
+					"_id": "xwjbVzjTh433MR2mYw8=",
+					"_parent": {
+						"$ref": "nJSt7wAT+QjZqBCq98I="
+					},
+					"name": "ADMINISTRATOR",
+					"ownedElements": [
+						{
+							"_type": "DFDDataFlow",
+							"_id": "mlaQhrFEzkB4DC05soo=",
+							"_parent": {
+								"$ref": "xwjbVzjTh433MR2mYw8="
+							},
+							"name": "admin decisions",
+							"documentation": "Login credentials; Account approval decisions; (vendor / delivery staff); Account management actions; Complaint resolution; Refund approve / reject; Vendor monitoring actions; Review moderation*",
+							"source": {
+								"$ref": "xwjbVzjTh433MR2mYw8="
+							},
+							"target": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							}
+						}
+					]
+				},
+				{
+					"_type": "DFDExternalEntity",
+					"_id": "RDhwGSBqdctWIQReW8w=",
+					"_parent": {
+						"$ref": "nJSt7wAT+QjZqBCq98I="
+					},
+					"name": "DELIVERY STAFF",
+					"ownedElements": [
+						{
+							"_type": "DFDDataFlow",
+							"_id": "wZmiTlZKMiOIE8Gy/S4=",
+							"_parent": {
+								"$ref": "RDhwGSBqdctWIQReW8w="
+							},
+							"name": "delivery updates",
+							"documentation": "Login credentials; Availability status; Pickup / delivery progress; Delivery confirmation; Cash collected (COD); Delivery issue report",
+							"source": {
+								"$ref": "RDhwGSBqdctWIQReW8w="
+							},
+							"target": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							}
+						}
+					]
+				},
+				{
+					"_type": "DFDProcess",
+					"_id": "lV4gMLMovVvfXCBivSA=",
+					"_parent": {
+						"$ref": "nJSt7wAT+QjZqBCq98I="
+					},
+					"name": "Centralized Campus Food Ordering and Delivery System",
+					"ownedElements": [
+						{
+							"_type": "DFDDataFlow",
+							"_id": "5aBqI96sSAJzAHCaUZ0=",
+							"_parent": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"name": "student notifications",
+							"documentation": "Registration / login result; Outlet, menu, price & availability info; Offers*; Order status updates (live); Complaint & refund status",
+							"source": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"target": {
+								"$ref": "rbx0B/yVYNJLfTW4RbM="
+							}
+						},
+						{
+							"_type": "DFDDataFlow",
+							"_id": "2f4DuY0zTk78ihUdza4=",
+							"_parent": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"name": "admin reports",
+							"documentation": "Pending account requests; Complaints & refund requests; Vendor & order activity reports; Reviews for moderation*",
+							"source": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"target": {
+								"$ref": "xwjbVzjTh433MR2mYw8="
+							}
+						},
+						{
+							"_type": "DFDDataFlow",
+							"_id": "Qn0s2FiWnqQBCZh+G1A=",
+							"_parent": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"name": "vendor notifications",
+							"documentation": "Incoming order details; (incl. preparation preferences); Available delivery staff list; Payout summary; Approved-refund notice; Ratings & reviews*; Account approval status",
+							"source": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"target": {
+								"$ref": "+IEVuGL39inNYXSnqJA="
+							}
+						},
+						{
+							"_type": "DFDDataFlow",
+							"_id": "k+KnRKkBSPPKlOC84IQ=",
+							"_parent": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"name": "delivery assignment",
+							"documentation": "Assigned delivery details; (pickup & drop-off info); Account approval status",
+							"source": {
+								"$ref": "lV4gMLMovVvfXCBivSA="
+							},
+							"target": {
+								"$ref": "RDhwGSBqdctWIQReW8w="
+							}
+						}
+					],
+					"documentation": "Level-0 process: the entire system treated as a single process. Payment is Cash on Delivery / pay-at-pickup only; no external systems.",
+					"id": "0"
+				}
+			]
+		}
+	],
+	"documentVersion": 8
+}
