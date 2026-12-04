@@ -4,9 +4,9 @@ Source files and exported images for the diagrams in Section 7 of the [SRS](SRS_
 
 | Figure | Diagram | SRS Section | Tool | Source | Image |
 |---|---|---|---|---|---|
-| 1 | System Context Diagram (Level-0 DFD) | 7.1 | StarUML | [Level0_Context_Diagram.mdj](Level%200%20DFD%20Diagram/Level0_Context_Diagram.mdj) | [Level-0 DFD (Context Diagram).png](Level%200%20DFD%20Diagram/Level-0%20DFD%20(Context%20Diagram).png) |
+| 1 | System Context Diagram (Level-0 DFD) | 7.1 | StarUML | [Level0_Context_Diagram.mdj](Level%200%20DFD%20Diagram/Level0_Context_Diagram.mdj) | [Level0_DFD_Context_Diagram.png](Level%200%20DFD%20Diagram/Level0_DFD_Context_Diagram.png) |
 | 2 | Use Case Diagram | 7.2 | StarUML | [Use_Case_Diagram.mdj](Use_Case_Diagram/Use_Case_Diagram.mdj) | [Use Case Diagram.png](Use_Case_Diagram/Use%20Case%20Diagram.png) |
-| 3 | Class Diagram | 7.3 | | _to be added_ | |
+| 3 | Class Diagram | 7.3 | StarUML | [Class_Diagram.mdj](Class%20Diagram/Class_Diagram.mdj) | [Class Diagram.png](Class%20Diagram/Class%20Diagram.png) |
 | 4 | Entity-Relationship Diagram | 7.4 | dbdiagram.io | [erd.dbml](ERD/erd.dbml) · [draw.io copy](https://app.diagrams.net/?title=ERD&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1k-s97a4EISwIxqExURMQHYHrymgbiZgq%26export%3Ddownload) | [ERD.png](ERD/ERD.png) |
 | 5 | Sequence: Student Places a Delivery Order | 7.5.1 | Mermaid | [Fig5.mmd](Sequence_Diagrams/Fig5.mmd) · [Open in Mermaid](https://mermaid.ai/d/2ad501c2-e25b-492b-a91e-eb0ad3a14899) | [Fig5.png](Sequence_Diagrams/Fig5.png) |
 | 6 | Sequence: Vendor Accepts an Order and Assigns a Rider | 7.5.2 | Mermaid | [Fig6.mmd](Sequence_Diagrams/Fig6.mmd) · [Open in Mermaid](https://mermaid.ai/d/de692c46-f5b6-4e8c-aa4c-ce0be604ec57) | [Fig6.png](Sequence_Diagrams/Fig6.png) |
@@ -24,6 +24,5 @@ Source files and exported images for the diagrams in Section 7 of the [SRS](SRS_
 - **`.mdj`**: open the file in [StarUML](https://staruml.io) (File → Open).
 - **`.dbml`**: paste the file into the editor at [dbdiagram.io](https://dbdiagram.io).
 - **`.mmd`**: use the "Open in Mermaid" link, paste the file into [mermaid.live](https://mermaid.live), or open [sequence_diagrams.html](Sequence_Diagrams/sequence_diagrams.html) in a browser to see Figures 5–7 together.
-- **Visual Paradigm**: add the `.vpp` project file for Figures 10 and 11 to `STATE_DIAG/` so they can be edited later.
 
 Add each new diagram's source and image to this table as it is drawn.
