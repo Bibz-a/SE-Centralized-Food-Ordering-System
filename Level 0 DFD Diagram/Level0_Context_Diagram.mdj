@@ -464,7 +464,7 @@
 									"top": 558,
 									"width": 216,
 									"height": 30,
-									"text": "Centralized Campus Food Ordering and Delivery System",
+									"text": "Campus Food Ordering and Delivery System",
 									"wordWrap": true
 								},
 								{
@@ -526,8 +526,7 @@
 							"left": 891,
 							"top": 568,
 							"width": 27,
-							"height": 30,
-							"text": "0"
+							"height": 30
 						},
 						{
 							"_type": "UMLTextView",
@@ -538,11 +537,11 @@
 							"fontColor": "$blue12",
 							"font": "Arial;16;1",
 							"parentStyle": false,
-							"left": 818,
+							"left": 843,
 							"top": 610,
-							"width": 172,
+							"width": 120,
 							"height": 30,
-							"text": "Centralized Campus"
+							"text": "Campus Food"
 						},
 						{
 							"_type": "UMLTextView",
@@ -553,11 +552,11 @@
 							"fontColor": "$blue12",
 							"font": "Arial;16;1",
 							"parentStyle": false,
-							"left": 823,
+							"left": 846,
 							"top": 632,
-							"width": 163,
+							"width": 115,
 							"height": 30,
-							"text": "Food Ordering and"
+							"text": "Ordering and"
 						},
 						{
 							"_type": "UMLTextView",
@@ -976,10 +975,10 @@
 							"font": "Arial;13;0",
 							"parentStyle": false,
 							"left": 355,
-							"top": 432,
+							"top": 492,
 							"width": 312,
-							"height": 155,
-							"text": "• Registration details\n• Login credentials\n• Search / filter criteria\n• Order details (items, pickup or delivery,\n     immediate or scheduled)\n• Sick-food preparation preferences\n• Complaint\n• Refund request\n• Ratings & reviews*"
+							"height": 100,
+							"text": "• Registration details\n• Sign-in details\n• Cart and order details\n• Cancellations\n• Complaints\n• Ratings and reviews"
 						},
 						{
 							"_type": "UMLTextView",
@@ -993,8 +992,8 @@
 							"left": 362,
 							"top": 693,
 							"width": 298,
-							"height": 95,
-							"text": "• Registration / login result\n• Outlet, menu, price & availability info\n• Offers*\n• Order status updates (live)\n• Complaint & refund status"
+							"height": 85,
+							"text": "• Outlet list\n• Menus, prices and availability\n• Order reference\n• Status updates\n• Alerts and complaint decisions"
 						},
 						{
 							"_type": "UMLTextView",
@@ -1008,8 +1007,8 @@
 							"left": 630,
 							"top": 205,
 							"width": 225,
-							"height": 140,
-							"text": "• Login credentials\n• Account approval decisions\n     (vendor / delivery staff)\n• Account management actions\n• Complaint resolution\n• Refund approve / reject\n• Vendor monitoring actions\n• Review moderation*"
+							"height": 85,
+							"text": "• Outlet details\n• Vendor and rider accounts\n• Account deactivation\n• Complaint decisions\n• Refunds"
 						},
 						{
 							"_type": "UMLTextView",
@@ -1023,8 +1022,8 @@
 							"left": 945,
 							"top": 205,
 							"width": 245,
-							"height": 80,
-							"text": "• Pending account requests\n• Complaints & refund requests\n• Vendor & order activity reports\n• Reviews for moderation*"
+							"height": 55,
+							"text": "• Order lists\n• Complaint queue\n• Dashboard figures"
 						},
 						{
 							"_type": "UMLTextView",
@@ -1037,9 +1036,9 @@
 							"parentStyle": false,
 							"left": 1150,
 							"top": 447,
-							"width": 278,
-							"height": 140,
-							"text": "• Login credentials\n• Outlet profile, menu & price updates\n• Item availability updates\n• Order accept / reject decision†\n• Preparation status\n• Delivery assignment\n• Payment / payout records\n• Offers*"
+							"width": 329,
+							"height": 145,
+							"text": "• Menu items, prices and availability\n• Opening hours\n• Pause status\n• Order decisions (accept / reject with reason)\n• Preparation times\n• Status updates\n• Rider assignments\n• Complaint responses\n• Offers"
 						},
 						{
 							"_type": "UMLTextView",
@@ -1053,8 +1052,8 @@
 							"left": 1157,
 							"top": 693,
 							"width": 265,
-							"height": 125,
-							"text": "• Incoming order details\n     (incl. preparation preferences)\n• Available delivery staff list\n• Payout summary\n• Approved-refund notice\n• Ratings & reviews*\n• Account approval status"
+							"height": 85,
+							"text": "• Incoming orders with instructions\n• Cancellations\n• Rider responses\n• Complaints\n• Daily order summary"
 						},
 						{
 							"_type": "UMLTextView",
@@ -1067,9 +1066,9 @@
 							"parentStyle": false,
 							"left": 945,
 							"top": 827,
-							"width": 211,
-							"height": 110,
-							"text": "• Login credentials\n• Availability status\n• Pickup / delivery progress\n• Delivery confirmation\n• Cash collected (COD)\n• Delivery issue report"
+							"width": 224,
+							"height": 85,
+							"text": "• Availability\n• Accept or decline\n• Picked Up / Out for Delivery /\n     Arrived / Delivered reports\n• Failed-delivery reports"
 						},
 						{
 							"_type": "UMLTextView",
@@ -1080,11 +1079,11 @@
 							"fontColor": "$gray12",
 							"font": "Arial;13;0",
 							"parentStyle": false,
-							"left": 637,
+							"left": 596,
 							"top": 827,
-							"width": 218,
-							"height": 65,
-							"text": "• Assigned delivery details\n     (pickup & drop-off info)\n• Account approval status"
+							"width": 259,
+							"height": 55,
+							"text": "• Assigned deliveries: pickup outlet,\n     items, student name, phone\n     number and drop-off location"
 						},
 						{
 							"_type": "UMLTextView",
@@ -1098,22 +1097,7 @@
 							"top": 20,
 							"width": 900,
 							"height": 56,
-							"text": "System Context Diagram (Level-0 DFD): Centralized Campus Food Ordering and Delivery System"
-						},
-						{
-							"_type": "UMLTextView",
-							"_id": "+5klBspcK+ucZtrAqY8=",
-							"_parent": {
-								"$ref": "mF/ihcazBaJHXzl5S3U="
-							},
-							"fontColor": "$yellow12",
-							"font": "Arial;12;2",
-							"parentStyle": false,
-							"left": 40,
-							"top": 1230,
-							"width": 606,
-							"height": 95,
-							"text": "Notes:\n*  Optional data flow (F8 Ratings, Reviews and Offers - Should Have)\n†  Order rejection rules not yet finalized\nPayment is Cash on Delivery or pay-at-pickup only.\nNo external systems: no payment gateway, third-party delivery service or campus system."
+							"text": "System Context Diagram (Level-0 DFD) - Campus Food Ordering and Delivery System"
 						}
 					]
 				},
@@ -1132,7 +1116,7 @@
 								"$ref": "rbx0B/yVYNJLfTW4RbM="
 							},
 							"name": "student requests",
-							"documentation": "Registration details; Login credentials; Search / filter criteria; Order details (items, pickup or delivery,; immediate or scheduled); Sick-food preparation preferences; Complaint; Refund request; Ratings & reviews*",
+							"documentation": "Registration details; Sign-in details; Cart and order details; Cancellations; Complaints; Ratings and reviews",
 							"source": {
 								"$ref": "rbx0B/yVYNJLfTW4RbM="
 							},
@@ -1157,7 +1141,7 @@
 								"$ref": "+IEVuGL39inNYXSnqJA="
 							},
 							"name": "vendor updates",
-							"documentation": "Login credentials; Outlet profile, menu & price updates; Item availability updates; Order accept / reject decision†; Preparation status; Delivery assignment; Payment / payout records; Offers*",
+							"documentation": "Menu items, prices and availability; Opening hours; Pause status; Order decisions (accept / reject with reason); Preparation times; Status updates; Rider assignments; Complaint responses; Offers",
 							"source": {
 								"$ref": "+IEVuGL39inNYXSnqJA="
 							},
@@ -1182,7 +1166,7 @@
 								"$ref": "xwjbVzjTh433MR2mYw8="
 							},
 							"name": "admin decisions",
-							"documentation": "Login credentials; Account approval decisions; (vendor / delivery staff); Account management actions; Complaint resolution; Refund approve / reject; Vendor monitoring actions; Review moderation*",
+							"documentation": "Outlet details; Vendor and rider accounts; Account deactivation; Complaint decisions; Refunds",
 							"source": {
 								"$ref": "xwjbVzjTh433MR2mYw8="
 							},
@@ -1207,7 +1191,7 @@
 								"$ref": "RDhwGSBqdctWIQReW8w="
 							},
 							"name": "delivery updates",
-							"documentation": "Login credentials; Availability status; Pickup / delivery progress; Delivery confirmation; Cash collected (COD); Delivery issue report",
+							"documentation": "Availability; Accept or decline; Picked Up / Out for Delivery / Arrived / Delivered; Failed-delivery reports",
 							"source": {
 								"$ref": "RDhwGSBqdctWIQReW8w="
 							},
@@ -1223,7 +1207,7 @@
 					"_parent": {
 						"$ref": "nJSt7wAT+QjZqBCq98I="
 					},
-					"name": "Centralized Campus Food Ordering and Delivery System",
+					"name": "Campus Food Ordering and Delivery System",
 					"ownedElements": [
 						{
 							"_type": "DFDDataFlow",
@@ -1232,7 +1216,7 @@
 								"$ref": "lV4gMLMovVvfXCBivSA="
 							},
 							"name": "student notifications",
-							"documentation": "Registration / login result; Outlet, menu, price & availability info; Offers*; Order status updates (live); Complaint & refund status",
+							"documentation": "Outlet list; Menus, prices and availability; Order reference; Status updates and alerts; Complaint decisions",
 							"source": {
 								"$ref": "lV4gMLMovVvfXCBivSA="
 							},
@@ -1247,7 +1231,7 @@
 								"$ref": "lV4gMLMovVvfXCBivSA="
 							},
 							"name": "admin reports",
-							"documentation": "Pending account requests; Complaints & refund requests; Vendor & order activity reports; Reviews for moderation*",
+							"documentation": "Order lists; Complaint queue; Dashboard figures",
 							"source": {
 								"$ref": "lV4gMLMovVvfXCBivSA="
 							},
@@ -1262,7 +1246,7 @@
 								"$ref": "lV4gMLMovVvfXCBivSA="
 							},
 							"name": "vendor notifications",
-							"documentation": "Incoming order details; (incl. preparation preferences); Available delivery staff list; Payout summary; Approved-refund notice; Ratings & reviews*; Account approval status",
+							"documentation": "Incoming orders with instructions; Cancellations; Rider responses; Complaints; Daily order summary",
 							"source": {
 								"$ref": "lV4gMLMovVvfXCBivSA="
 							},
@@ -1277,7 +1261,7 @@
 								"$ref": "lV4gMLMovVvfXCBivSA="
 							},
 							"name": "delivery assignment",
-							"documentation": "Assigned delivery details; (pickup & drop-off info); Account approval status",
+							"documentation": "Assigned deliveries: pickup outlet, items, student name, phone; number and drop-off location",
 							"source": {
 								"$ref": "lV4gMLMovVvfXCBivSA="
 							},
@@ -1286,11 +1270,11 @@
 							}
 						}
 					],
-					"documentation": "Level-0 process: the entire system treated as a single process. Payment is Cash on Delivery / pay-at-pickup only; no external systems.",
+					"documentation": "Level-0 process: the entire system as a single process (Section 7.1). No external systems: Release 1.0 does not connect to a payment gateway or any GIKI system.",
 					"id": "0"
 				}
 			]
 		}
 	],
-	"documentVersion": 8
+	"documentVersion": 9
 }
