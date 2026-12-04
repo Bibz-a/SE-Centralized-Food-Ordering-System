@@ -1,17 +1,16 @@
 ---
 config:
+  theme: neutral
+  themeCSS: |
+    .edgeLabel rect, .edgeLabel .labelBkg, .labelBkg { fill: #ffffff !important; background-color: #ffffff !important; opacity: 1 !important; }
   state:
     nodeSpacing: 60
     rankSpacing: 70
-  themeCSS: |
-    g.edgeLabels > g.edgeLabel:nth-child(3) {
-      translate: 80px 0px !important;
-    }
 ---
 stateDiagram-v2
     direction LR
 
-    [*] --> ActiveComplaint : Student submits complaint<br/>[Within 24 h of final status<br/>and no earlier complaint on the order]
+    [*] --> ActiveComplaint : Student submits complaint<br/>[Within 24 h of final status<br/>and no earlier complaint on the order]<br/>/ Store complaint, show it to vendor
 
     state "Active Complaint" as ActiveComplaint {
         direction TB
@@ -22,19 +21,17 @@ stateDiagram-v2
         Open --> UnderReview : Administrator starts review<br/>/ Inform student
     }
 
-    ActiveComplaint --> ActiveComplaint : Vendor adds<br/>response<br/>/ Store response
+    ActiveComplaint --> ActiveComplaint : Vendor adds response<br/>/ Store response
 
-    ActiveComplaint --> Rejected : Administrator rejects<br/>[Response entered]
+    ActiveComplaint --> Rejected : Administrator rejects<br/>[Response entered]<br/>/ Inform student
 
     state RefundChoice <<choice>>
 
-    ActiveComplaint --> RefundChoice : Administrator resolves<br/>[Response entered and<br/>refund (if any) ≤ amount paid]<br/><br/><br/><br/>
+    ActiveComplaint --> RefundChoice : Administrator resolves<br/>[Response entered and<br/>refund (if any) ≤ amount paid]
 
-    RefundChoice --> Resolved : [Credit refund] / Add credit<br/><br/><br/>
-
-    RefundChoice --> Resolved : <br/>[No refund]
-
-    RefundChoice --> Resolved : <br/><br/>[Cash refund] / Mark cash unpaid
+    RefundChoice --> Resolved : [No refund]<br/>/ Inform student
+    RefundChoice --> Resolved : [Credit refund]<br/>/ Add credit, inform student
+    RefundChoice --> Resolved : [Cash refund]<br/>/ Mark cash unpaid, inform student
 
     Rejected --> [*]
     Resolved --> [*]

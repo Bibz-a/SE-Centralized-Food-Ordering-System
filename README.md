@@ -20,13 +20,17 @@ Course instructor: Sir Israr
 |---|---|
 | `SRS_Group4.docx` | Software Requirements Specification (IEEE-style) |
 | `links.md` | Every SRS figure with its tool, source file and exported image |
-| `Level 0 DFD Diagram/` | System Context Diagram, Level-0 DFD (Figure 1), StarUML |
-| `Use_Case_Diagram/` | Use Case Diagram (Figure 2), StarUML |
+| `Level 0 DFD Diagram/` | System Context Diagram, Level-0 DFD (Figure 1): StarUML file (`.mdj`) and PNG |
+| `Use_Case_Diagram/` | Use Case Diagram (Figure 2): StarUML file (`.mdj`) and PNG |
+| `Class Diagram/` | Class Diagram (Figure 3): StarUML file (`.mdj`) and PNG |
 | `ERD/` | Entity-Relationship Diagram (Figure 4): DBML schema for [dbdiagram.io](https://dbdiagram.io) and PNG |
 | `Sequence_Diagrams/` | Sequence diagrams (Figures 5–7): Mermaid code (`.mmd`), PNGs and a page that renders all three |
-| `Activity_Diag/` | Activity diagrams (Figures 8–9), StarUML |
-| `STATE_DIAG/` | State machine diagrams (Figures 10–11), Visual Paradigm Community Edition |
+| `Activity_Diag/` | Activity diagrams (Figures 8–9): StarUML files (`.mdj`) and PNGs |
+| `STATE_DIAG/` | State machine diagrams (Figures 10–11): Mermaid code (`.mmd`) and PNGs |
+| `high_level_architecture_diagram/` | High-Level Architecture Diagram (Figure 12): draw.io file and PNG |
 | `Gathered_Data/` | Student survey responses (15) and vendor/rider interview record |
+
+The Component Diagram (Figure 13) and Deployment Diagram (Figure 14) will be added when they are drawn. All diagram images are exported with a white background.
 
 ## Planned tech stack
 

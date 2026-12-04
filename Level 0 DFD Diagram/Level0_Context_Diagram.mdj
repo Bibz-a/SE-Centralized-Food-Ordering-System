@@ -41,8 +41,8 @@
 									"fontColor": "$yellow12",
 									"font": "Arial;15;1",
 									"parentStyle": true,
-									"left": 70,
-									"top": 600,
+									"left": 155,
+									"top": 598,
 									"width": 160,
 									"height": 15
 								},
@@ -57,8 +57,8 @@
 									"fontColor": "$yellow12",
 									"font": "Arial;15;1",
 									"parentStyle": true,
-									"left": 70,
-									"top": 600,
+									"left": 155,
+									"top": 598,
 									"width": 160,
 									"height": 15
 								},
@@ -73,8 +73,8 @@
 									"fontColor": "$yellow12",
 									"font": "Arial;15;1",
 									"parentStyle": true,
-									"left": 70,
-									"top": 600,
+									"left": 155,
+									"top": 598,
 									"width": 160,
 									"height": 15
 								},
@@ -89,9 +89,9 @@
 									"fontColor": "$yellow12",
 									"font": "Arial;15;1",
 									"parentStyle": true,
-									"left": 70,
-									"top": 605,
-									"width": 160,
+									"left": 173,
+									"top": 603,
+									"width": 142,
 									"height": 15,
 									"text": "STUDENT",
 									"wordWrap": true
@@ -107,8 +107,8 @@
 									"fontColor": "$yellow12",
 									"font": "Arial;15;1",
 									"parentStyle": true,
-									"left": 60,
-									"top": 595,
+									"left": 145,
+									"top": 593,
 									"height": 15
 								}
 							],
@@ -117,9 +117,9 @@
 							"fontColor": "$yellow12",
 							"font": "Arial;15;1",
 							"parentStyle": false,
-							"left": 60,
-							"top": 595,
-							"width": 180,
+							"left": 163,
+							"top": 593,
+							"width": 162,
 							"height": 90,
 							"nameLabel": {
 								"$ref": "Ui/FJW1uf6+Z48NfabY="
@@ -435,7 +435,7 @@
 							"left": 810,
 							"top": 1105,
 							"width": 180,
-							"height": 90,
+							"height": 56,
 							"nameLabel": {
 								"$ref": "M8/00rPFbKAbhsH58WM="
 							}
@@ -595,7 +595,7 @@
 									"fontColor": "$blue12",
 									"font": "Arial;13;3",
 									"parentStyle": false,
-									"left": 456,
+									"left": 498,
 									"top": 595,
 									"width": 111,
 									"height": 13,
@@ -617,7 +617,7 @@
 							"tail": {
 								"$ref": "JJOkPBvuvILm7LklxOA="
 							},
-							"points": "240:615;782:615",
+							"points": "325:615;782:615",
 							"nameLabel": {
 								"$ref": "fh1THyXccQqXx3RCScA="
 							}
@@ -644,7 +644,7 @@
 									"fontColor": "$blue12",
 									"font": "Arial;13;3",
 									"parentStyle": false,
-									"left": 439,
+									"left": 481,
 									"top": 673,
 									"width": 144,
 									"height": 13,
@@ -666,7 +666,7 @@
 							"tail": {
 								"$ref": "UmWOUtWnwDsRCFZk7Cg="
 							},
-							"points": "782:665;240:665",
+							"points": "782:665;325:665",
 							"nameLabel": {
 								"$ref": "Ex17h9nMaIkNrXQXbTI="
 							}
@@ -1093,8 +1093,8 @@
 							},
 							"font": "Arial;22;1",
 							"parentStyle": false,
-							"left": 450,
-							"top": 20,
+							"left": 459,
+							"top": 31,
 							"width": 900,
 							"height": 56,
 							"text": "System Context Diagram (Level-0 DFD) - Campus Food Ordering and Delivery System"

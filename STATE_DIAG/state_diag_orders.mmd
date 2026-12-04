@@ -1,5 +1,8 @@
 ---
 config:
+  theme: neutral
+  themeCSS: |
+    .edgeLabel rect, .edgeLabel .labelBkg, .labelBkg { fill: #ffffff !important; background-color: #ffffff !important; opacity: 1 !important; }
   state:
     nodeSpacing: 60
     rankSpacing: 70
@@ -7,26 +10,26 @@ config:
 stateDiagram-v2
     direction LR
 
-    [*] --> Pending : Student places order<br/>[Outlet open, all items available]
+    [*] --> Pending : Student places order<br/>[Outlet open, all items available]<br/>/ Store order, send new_order
 
-    Pending --> Cancelled : <br/>Student cancels
-    Pending --> Accepted : Vendor accepts
-    Pending --> Rejected : Vendor rejects<br/>[Reason entered]
+    Pending --> Cancelled : Student cancels<br/>/ Inform vendor
+    Pending --> Accepted : Vendor accepts<br/>/ Store prep time, inform student
+    Pending --> Rejected : Vendor rejects<br/>[Reason entered]<br/>/ Show reason to student
 
     Cancelled --> [*]
     Rejected --> [*]
 
-    Accepted --> Preparing : <br/>Vendor marks Preparing
+    Accepted --> Preparing : Vendor marks Preparing<br/>/ Inform student
+    Preparing --> Ready : Vendor marks Ready<br/>/ Inform student, alert if pickup
 
-    Preparing --> Ready : <br/>Vendor marks Ready
+    Accepted --> Accepted : Vendor switches to pickup<br/>[Delivery order, no rider]<br/>/ Remove delivery charge
+    Preparing --> Preparing : Vendor switches to pickup<br/>[Delivery order, no rider]<br/>/ Remove delivery charge
+    Ready --> Ready : Vendor switches to pickup<br/>[Delivery order, no rider]<br/>/ Remove delivery charge
 
-    Ready --> Completed : Student collects and pays<br/>[Pickup order]
-
-    Ready --> Ready : Vendor switches to pickup<br/>[Delivery order and no rider available]
-
+    Ready --> Completed : Student collects and pays<br/>[Pickup order]<br/>/ Record time
     Completed --> [*]
 
-    Ready --> DeliveryInProgress : Rider marks Picked Up<br/>[Delivery order assigned to this rider<br/>and rider has not declined]<br/>
+    Ready --> DeliveryInProgress : Rider marks Picked Up<br/>[Assigned to this rider,<br/>rider has not declined]<br/>/ Inform student
 
     state "Delivery in Progress" as DeliveryInProgress {
         direction TB
@@ -35,17 +38,14 @@ stateDiagram-v2
         state "Out for Delivery" as OutForDelivery
 
         [*] --> PickedUp
-
-        PickedUp --> OutForDelivery : Rider marks<br/>Out for Delivery
-
-        OutForDelivery --> Arrived : Rider marks<br/>Arrived
+        PickedUp --> OutForDelivery : Rider marks Out for Delivery<br/>/ Inform student
+        OutForDelivery --> Arrived : Rider marks Arrived<br/>/ Alert student
     }
 
     state "Failed Delivery" as FailedDelivery
 
-    DeliveryInProgress --> Delivered : Rider hands over and takes cash<br/><br/><br/>
-
-    DeliveryInProgress --> FailedDelivery : <br/><br/><br/>Rider reports failure<br/>[BR-09 steps completed]
+    DeliveryInProgress --> Delivered : Rider hands over and takes cash<br/>/ Inform student and vendor
+    DeliveryInProgress --> FailedDelivery : Rider reports failure<br/>[BR-09 steps completed]<br/>/ Inform student and vendor
 
     Delivered --> [*]
     FailedDelivery --> [*]
