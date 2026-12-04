@@ -15,9 +15,9 @@ Source files and exported images for the diagrams in Section 7 of the [SRS](SRS_
 | 9 | Activity: Complaint and Refund | 7.6.2 | StarUML | [fig9.mdj](Activity_Diag/fig9.mdj) | [fig9.png](Activity_Diag/fig9.png) |
 | 10 | State Machine: Order | 7.7.1 | Mermaid | [state_diag_orders.mmd](STATE_DIAG/state_diag_orders.mmd) · [links](STATE_DIAG/links_for_state_diag.txt) | [state_diag_orders.png](STATE_DIAG/state_diag_orders.png) |
 | 11 | State Machine: Complaint | 7.7.2 | Mermaid | [state_diag_complaints.mmd](STATE_DIAG/state_diag_complaints.mmd) · [links](STATE_DIAG/links_for_state_diag.txt) | [state_diag_complaints.png](STATE_DIAG/state_diag_complaints.png) |
-| 12 | High-Level Architecture Diagram | 7.8 | draw.io | [high_level_architecture.drawio](high_level_architecture_diagram/high_level_architecture.drawio) · [link](high_level_architecture_diagram/link.txt) | [high_level_architecture.drawio.png](high_level_architecture_diagram/high_level_architecture.drawio.png) |
-| 13 | Component Diagram | 7.9 | | _to be added_ | |
-| 14 | Deployment Diagram | 7.10 | | _to be added_ | |
+| 12 | High-Level Architecture Diagram | 7.8 | draw.io | [high_level_architecture.drawio](high_level_architecture_diagram/high_level_architecture.drawio) · [link](high_level_architecture_diagram/link.txt) | [high_level_architecture_diag.png](high_level_architecture_diagram/high_level_architecture_diag.png) |
+| 13 | Component Diagram | 7.9 | StarUML | [comp_diag.mdj](component_diagram/comp_diag.mdj) | [ComponentDiagram1.png](component_diagram/ComponentDiagram1.png) |
+| 14 | Deployment Diagram | 7.10 | StarUML | [deployment_diagram.mdj](deployement_diag/deployment_diagram.mdj) | [DeploymentDiagram.png](deployement_diag/DeploymentDiagram.png) |
 
 ## How to open the sources
 

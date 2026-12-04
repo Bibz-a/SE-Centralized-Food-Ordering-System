@@ -28,9 +28,9 @@ Course instructor: Sir Israr
 | `Activity_Diag/` | Activity diagrams (Figures 8–9): StarUML files (`.mdj`) and PNGs |
 | `STATE_DIAG/` | State machine diagrams (Figures 10–11): Mermaid code (`.mmd`) and PNGs |
 | `high_level_architecture_diagram/` | High-Level Architecture Diagram (Figure 12): draw.io file and PNG |
+| `component_diagram/` | Component Diagram (Figure 13): StarUML file (`.mdj`) and PNG |
+| `deployement_diag/` | Deployment Diagram (Figure 14): StarUML file (`.mdj`) and PNG |
 | `Gathered_Data/` | Student survey responses (15) and vendor/rider interview record |
-
-The Component Diagram (Figure 13) and Deployment Diagram (Figure 14) will be added when they are drawn. All diagram images are exported with a white background.
 
 ## Planned tech stack
 
