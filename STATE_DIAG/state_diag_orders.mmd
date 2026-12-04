@@ -1,0 +1,51 @@
+---
+config:
+  state:
+    nodeSpacing: 60
+    rankSpacing: 70
+---
+stateDiagram-v2
+    direction LR
+
+    [*] --> Pending : Student places order<br/>[Outlet open, all items available]
+
+    Pending --> Cancelled : <br/>Student cancels
+    Pending --> Accepted : Vendor accepts
+    Pending --> Rejected : Vendor rejects<br/>[Reason entered]
+
+    Cancelled --> [*]
+    Rejected --> [*]
+
+    Accepted --> Preparing : <br/>Vendor marks Preparing
+
+    Preparing --> Ready : <br/>Vendor marks Ready
+
+    Ready --> Completed : Student collects and pays<br/>[Pickup order]
+
+    Ready --> Ready : Vendor switches to pickup<br/>[Delivery order and no rider available]
+
+    Completed --> [*]
+
+    Ready --> DeliveryInProgress : Rider marks Picked Up<br/>[Delivery order assigned to this rider<br/>and rider has not declined]<br/>
+
+    state "Delivery in Progress" as DeliveryInProgress {
+        direction TB
+
+        state "Picked Up" as PickedUp
+        state "Out for Delivery" as OutForDelivery
+
+        [*] --> PickedUp
+
+        PickedUp --> OutForDelivery : Rider marks<br/>Out for Delivery
+
+        OutForDelivery --> Arrived : Rider marks<br/>Arrived
+    }
+
+    state "Failed Delivery" as FailedDelivery
+
+    DeliveryInProgress --> Delivered : Rider hands over and takes cash<br/><br/><br/>
+
+    DeliveryInProgress --> FailedDelivery : <br/><br/><br/>Rider reports failure<br/>[BR-09 steps completed]
+
+    Delivered --> [*]
+    FailedDelivery --> [*]
