@@ -1,10 +1,10 @@
 <mxfile>
   <diagram name="Page-1" id="rhbqiVy2RBm1ZD8ahJmu">
-    <mxGraphModel dx="1090" dy="825" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1128" dy="853" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="light-dark(#ffffff, #121212)" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="s1l8iGc2kUCozGY05lwF-1" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#001DBC;strokeWidth=1;fontSize=13;fontColor=#ffffff;fillColor=#0050ef;" value="Presentation tier -Web Browser(Client)" vertex="1">
+        <mxCell id="s1l8iGc2kUCozGY05lwF-1" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeColor=#314354;strokeWidth=1;fontSize=13;fontColor=#ffffff;fillColor=#647687;" value="Presentation tier -Web Browser(Client)" vertex="1">
           <mxGeometry height="100" width="490" x="110" y="200" as="geometry" />
         </mxCell>
         <mxCell id="s1l8iGc2kUCozGY05lwF-48" parent="s1l8iGc2kUCozGY05lwF-1" style="rounded=0;whiteSpace=wrap;html=1;" value="JavaScript" vertex="1">
@@ -26,7 +26,7 @@
             <mxPoint x="208.20689655172418" y="300" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="s1l8iGc2kUCozGY05lwF-15" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;fillColor=#0050ef;fontColor=#ffffff;strokeColor=light-dark(#000000,#7EA6E0);" value="Application Tier" vertex="1">
+        <mxCell id="s1l8iGc2kUCozGY05lwF-15" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;fillColor=#647687;fontColor=#ffffff;strokeColor=#314354;" value="Application Tier" vertex="1">
           <mxGeometry height="425" width="630" x="50" y="360" as="geometry" />
         </mxCell>
         <mxCell id="s1l8iGc2kUCozGY05lwF-16" parent="s1l8iGc2kUCozGY05lwF-15" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="Python/Flask Application" vertex="1">
@@ -85,11 +85,11 @@
             <mxPoint x="416.82758620689674" y="780" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="s1l8iGc2kUCozGY05lwF-39" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;" value="Data Tier" vertex="1">
+        <mxCell id="s1l8iGc2kUCozGY05lwF-39" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;fillColor=#647687;fontColor=#ffffff;strokeColor=#314354;" value="Data Tier" vertex="1">
           <mxGeometry height="130" width="210" x="260" y="860" as="geometry" />
         </mxCell>
         <mxCell id="s1l8iGc2kUCozGY05lwF-35" parent="s1l8iGc2kUCozGY05lwF-39" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="PostgreSQL&amp;nbsp; Database" vertex="1">
-          <mxGeometry height="70" width="120" x="40" y="40" as="geometry" />
+          <mxGeometry height="70" width="120" x="50" y="40" as="geometry" />
         </mxCell>
         <mxCell id="s1l8iGc2kUCozGY05lwF-57" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;HTTP Requests/Responses&lt;/font&gt;" vertex="1">
           <mxGeometry height="40" width="190" x="5" y="310" as="geometry" />
