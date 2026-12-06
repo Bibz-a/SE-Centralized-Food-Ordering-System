@@ -18,8 +18,10 @@ Course instructor: Sir Israr
 
 | Path | Contents |
 |---|---|
-| `SRS_Group4.docx` | Software Requirements Specification (IEEE-style) |
-| `links.md` | Every SRS figure with its tool, source file and exported image |
+| `SRS_Group4.docx` | Software Requirements Specification (IEEE-style), editable Word version |
+| `Submission/` | Files as submitted: the SRS as PDF (`SRS_Group4.pdf`), `Diagram_Links.pdf` (every diagram link written out in full, plus all 14 figure images) and the two Turnitin reports |
+| `AI_Plaig_Reports/` | Turnitin similarity report and AI writing report for the SRS |
+| `links.md` | Every SRS figure with its tool, source file, online editor link and exported image |
 | `Level 0 DFD Diagram/` | System Context Diagram, Level-0 DFD (Figure 1): StarUML file (`.mdj`) and PNG |
 | `Use_Case_Diagram/` | Use Case Diagram (Figure 2): StarUML file (`.mdj`) and PNG |
 | `Class Diagram/` | Class Diagram (Figure 3): StarUML file (`.mdj`) and PNG |
