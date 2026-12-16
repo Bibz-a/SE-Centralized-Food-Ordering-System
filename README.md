@@ -19,7 +19,7 @@ Course instructor: Sir Israr
 | Path | Contents |
 |---|---|
 | `SRS_Group4.docx` | Software Requirements Specification (IEEE-style), editable Word version |
-| `Submission/` | Files as submitted: the SRS as PDF (`SRS_Group4.pdf`), `Diagram_Links.pdf` (every diagram link written out in full, plus all 14 figure images) and the two Turnitin reports |
+| `Submission/` | Submission files (also zipped as `Submission.zip`), updated with the corrected Figures 5 and 8: the SRS as PDF (`SRS_Group4.pdf`), `Diagram_Links.pdf` (every diagram link written out in full, plus all 14 figure images) and the two Turnitin reports (generated on the earlier SRS version) |
 | `AI_Plaig_Reports/` | Turnitin similarity report and AI writing report for the SRS |
 | `links.md` | Every SRS figure with its tool, source file, online editor link and exported image |
 | `Level 0 DFD Diagram/` | System Context Diagram, Level-0 DFD (Figure 1): StarUML file (`.mdj`) and PNG |
@@ -33,6 +33,8 @@ Course instructor: Sir Israr
 | `component_diagram/` | Component Diagram (Figure 13): StarUML file (`.mdj`) and PNG |
 | `deployement_diag/` | Deployment Diagram (Figure 14): StarUML file (`.mdj`) and PNG |
 | `Gathered_Data/` | Student survey responses (15) and vendor/rider interview record |
+| `Fixed_Diagrams/` | Corrected diagram sources and `CHANGES.md`, the log of what was corrected in Figures 4–9 after submission |
+| `Presentation_Guide.md` | Final presentation guide: speaker notes, demo runbook and question bank |
 
 ## Planned tech stack
 

@@ -9,31 +9,36 @@ sequenceDiagram
 
     Note over Student,VUI: 1. Check availability
     Student->>+SUI: placeOrder()
-    SUI->>+OC: placeOrder(cart, fulfilment, dropOff, payment)
-    OC->>+OS: placeOrder(studentId, cart, fulfilment, dropOff)
+    SUI->>+OC: placeOrder(cart, fulfilment, dropOff, scheduledFor, useCredit)
+    OC->>+OS: placeOrder(studentId, cart, fulfilment, dropOff, scheduledFor, useCredit)
     OS->>+DB: getOutlet(outletId)
     DB-->>-OS: return outlet
     OS->>+DB: getItems(itemIds)
     DB-->>-OS: return items
-    OS->>OS: ok = checkAvailable(outlet, items)
+    OS->>OS: ok = checkAvailable(outlet, items, scheduledFor)
 
-    Note over Student,VUI: 2. Save order
-    alt ok (outlet open and all items available)
+    Note over Student,VUI: 2. Calculate total and save order
+    alt ok (outlet open, not paused, all items available, time valid per BR-03)
+        opt useCredit
+            OS->>+DB: getCredit(studentId, outletId)
+            DB-->>-OS: return balance
+        end
+        OS->>OS: total = calcTotal(items, deliveryCharge, creditApplied)
         create participant O as o:Order (Entity)
-        OS->>O: «create»(student, outlet, items)
+        OS->>O: «create»(student, outlet, items, total)
         OS->>+DB: save(o, orderItems, statusChange)
         DB-->>-OS: return reference
-        Note right of DB: order, order items and first status row saved in one transaction
-        OS-->>OC: return reference
+        Note right of DB: order, order items, first status row and<br/>credit deduction saved in one transaction
+        OS-->>-OC: return reference
         OC-)N: notifyNewOrder(orderId)
         N-)VUI: new_order(orderId)
-        OC-->>SUI: return orderPage(reference, Pending)
-        SUI-->>Student: displayOrder(reference, Pending)
-    else not ok (item unavailable or outlet closed)
-        OS-->>OC: return error(unavailableItem)
-        OC-->>SUI: return errorPage(unavailableItem)
-        SUI-->>Student: displayError(unavailableItem)
+        OC-->>SUI: return orderPage(reference, Pending, total)
+        SUI-->>Student: displayOrder(reference, Pending, total)
+    else not ok (item unavailable, outlet closed or invalid time)
+        activate OS
+        OS-->>-OC: return error(reason)
+        OC-->>SUI: return errorPage(reason)
+        SUI-->>Student: displayError(reason)
     end
-    deactivate OS
     deactivate OC
     deactivate SUI

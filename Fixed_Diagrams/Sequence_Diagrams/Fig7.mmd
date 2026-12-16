@@ -1,0 +1,114 @@
+sequenceDiagram
+    actor Rider
+    participant RUI as :RiderUI (Boundary)
+    participant DC as :DeliveryController (Control)
+    participant OS as :OrderService (Control)
+    participant DB as :Database (Entity)
+    participant N as :Notifier (Active Object)
+    participant SUI as :StudentUI (Boundary)
+    participant VUI as :VendorUI (Boundary)
+
+    Note over Rider,VUI: 1. Pick up order
+    Rider->>+RUI: markPickedUp(orderId)
+    RUI->>+DC: updateStatus(orderId, PickedUp)
+    DC->>+OS: changeStatus(orderId, PickedUp, riderId)
+    OS->>+DB: getOrder(orderId)
+    DB-->>-OS: return o, d
+    OS->>OS: ok = d.isAssignedTo(riderId) and isAllowed(o.status, PickedUp)
+    alt ok (assigned to this rider, not declined, order Ready)
+        OS->>+DB: updateStatus(o, PickedUp), updateDelivery(d, accepted)
+        DB-->>-OS: return done
+        Note right of DB: every status update also adds a status-history row.<br/>Picking up also counts as accepting (FR-DEL-06)
+        OS-->>-DC: return ok
+        DC-)N: notifyStatus(orderId, PickedUp)
+        N-)SUI: order_status_changed(PickedUp)
+        DC-->>RUI: return deliveryView(PickedUp)
+        RUI-->>Rider: displayDelivery(PickedUp)
+    else not ok
+        activate OS
+        OS-->>-DC: return error(notAllowed)
+        DC-->>RUI: return errorView(notAllowed)
+        RUI-->>Rider: displayError(notAllowed)
+    end
+    deactivate DC
+    deactivate RUI
+
+    Note over Rider,VUI: 2. Record optional statuses
+    opt rider records Out for Delivery and Arrived
+        loop for each status: OutForDelivery, Arrived
+            Rider->>+RUI: markStatus(orderId, status)
+            RUI->>+DC: updateStatus(orderId, status)
+            DC->>+OS: changeStatus(orderId, status, riderId)
+            OS->>+DB: getOrder(orderId)
+            DB-->>-OS: return o, d
+            OS->>OS: ok = d.isAssignedTo(riderId) and isAllowed(o.status, status)
+            alt ok
+                OS->>+DB: updateStatus(o, status)
+                DB-->>-OS: return done
+                OS-->>-DC: return ok
+                DC-)N: notifyStatus(orderId, status)
+                N-)SUI: order_status_changed(status)
+                N-)SUI: [status = Arrived] showArrivedAlert()
+                DC-->>RUI: return deliveryView(status)
+                RUI-->>Rider: displayDelivery(status)
+            else not ok
+                activate OS
+                OS-->>-DC: return error(notAllowed)
+                DC-->>RUI: return errorView(notAllowed)
+                RUI-->>Rider: displayError(notAllowed)
+            end
+            deactivate DC
+            deactivate RUI
+        end
+    end
+
+    Note over Rider,VUI: 3. Hand over order
+    alt student takes the order
+        Rider->>+RUI: markDelivered(orderId)
+        RUI->>+DC: updateStatus(orderId, Delivered)
+        DC->>+OS: changeStatus(orderId, Delivered, riderId)
+        OS->>+DB: getOrder(orderId)
+        DB-->>-OS: return o, d
+        OS->>OS: ok = d.isAssignedTo(riderId) and isAllowed(o.status, Delivered)
+        alt ok
+            OS->>+DB: updateStatus(o, Delivered)
+            DB-->>-OS: return done
+            OS-->>-DC: return ok
+            DC-)N: notifyStatus(orderId, Delivered)
+            N-)SUI: order_status_changed(Delivered)
+            N-)VUI: order_status_changed(Delivered)
+            DC-->>RUI: return deliveryView(Delivered)
+            RUI-->>Rider: displayDelivery(Delivered)
+        else not ok
+            activate OS
+            OS-->>-DC: return error(notAllowed)
+            DC-->>RUI: return errorView(notAllowed)
+            RUI-->>Rider: displayError(notAllowed)
+        end
+        deactivate DC
+        deactivate RUI
+    else student not reached after BR-09 steps
+        Rider->>+RUI: reportFailure(orderId, reason)
+        RUI->>+DC: reportFailure(orderId, reason)
+        DC->>+OS: reportFailure(orderId, reason, riderId)
+        OS->>+DB: getOrder(orderId)
+        DB-->>-OS: return o, d
+        OS->>OS: ok = d.isAssignedTo(riderId) and isAllowed(o.status, FailedDelivery)
+        alt ok
+            OS->>+DB: updateStatus(o, FailedDelivery), updateDelivery(d, failureReason = reason)
+            DB-->>-OS: return done
+            OS-->>-DC: return ok
+            DC-)N: notifyStatus(orderId, FailedDelivery)
+            N-)SUI: order_status_changed(FailedDelivery)
+            N-)VUI: order_status_changed(FailedDelivery)
+            DC-->>RUI: return deliveryView(FailedDelivery)
+            RUI-->>Rider: displayDelivery(FailedDelivery)
+        else not ok
+            activate OS
+            OS-->>-DC: return error(notAllowed)
+            DC-->>RUI: return errorView(notAllowed)
+            RUI-->>Rider: displayError(notAllowed)
+        end
+        deactivate DC
+        deactivate RUI
+    end
